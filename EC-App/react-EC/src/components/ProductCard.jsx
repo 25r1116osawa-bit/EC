@@ -3,7 +3,7 @@ import styled from "styled-components"
 function ProductCard() {
     return (
         <>
-            <SContainer>
+            <SContainer> {/*div*/}
                 <div>
                 <a href="">
                     <CardImage>

@@ -1,16 +1,17 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
-
-db = SQLAlchemy()  # ← DBの道具を生成
+db = SQLAlchemy()
 
 def create_app():
-    app = Flask(__name__) # Flask本体の作成
+    app = Flask(__name__)
     app.config.from_object('config.Config')
 
-    db.init_app(app)  # ← Flaskに紐付け
+    db.init_app(app)
 
-    from app.routes import main # 循環参照を避けるためにここで読み込み
-    app.register_blueprint(main) # ルーティングをアプリに登録
+    from app import models
+    from app.routes import api
+
+    app.register_blueprint(api)
 
     return app

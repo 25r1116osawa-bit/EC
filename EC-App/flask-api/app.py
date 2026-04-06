@@ -1,13 +1,12 @@
-from app import create_app
+from app import create_app, db
 
+import os
+print("実行場所:", os.getcwd())
 
 app = create_app()
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
 
-
-@app.route("/")
-def index():
-    return "test"
+with app.app_context():
+    db.create_all()
 
 if __name__ == "__main__":
-    app.run(debug=True,port=1234)
+    app.run(debug=True)
